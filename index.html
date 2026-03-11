@@ -7,26 +7,137 @@
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
-    <main>
-      <h1>Cookie Clicker: Seasonal Events</h1>
-      <section class="stage-shell">
-        <canvas id="game-canvas" width="800" height="600" aria-label="Cookie clicker board"></canvas>
+    <main class="app-shell">
+      <section class="hero-band panel">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow">Daily Classic Game</p>
+          <h1>Cookie Clicker: Seasonal Events</h1>
+          <p class="hero-copy">
+            Build a premium pop-up bakery through seasonal tempo shifts, surge windows, and a session-long unlock ladder.
+          </p>
+        </div>
+        <div class="hero-actions" aria-label="primary controls">
+          <button id="btn-start" class="button button-primary" type="button">Start Run <span>Enter</span></button>
+          <button id="btn-click" class="button" type="button">Bake Cookie <span>Space</span></button>
+          <button id="btn-buy" class="button" type="button">Buy Recommended <span>A</span></button>
+          <button id="btn-pause" class="button" type="button">Pause <span>P</span></button>
+          <button id="btn-reset" class="button" type="button">Reset <span>R</span></button>
+        </div>
       </section>
-      <section class="hud-grid" aria-label="scoreboard">
-        <div class="hud-card">Mode: <strong id="hud-mode"></strong></div>
-        <div class="hud-card">Cookies: <strong id="hud-cookies"></strong></div>
-        <div class="hud-card">Score: <strong id="hud-score"></strong></div>
-        <div class="hud-card">Auto Clickers: <strong id="hud-auto"></strong></div>
-        <div class="hud-card">Event: <strong id="hud-event"></strong></div>
-        <div class="hud-card">Status: <strong id="hud-status"></strong></div>
+
+      <section class="stats-strip" aria-label="run summary">
+        <article class="stat-card panel">
+          <p class="stat-label">Cookies</p>
+          <strong id="stat-cookies">0</strong>
+          <span id="stat-total">0 lifetime</span>
+        </article>
+        <article class="stat-card panel">
+          <p class="stat-label">Throughput</p>
+          <strong id="stat-cps">0 / sec</strong>
+          <span id="stat-click">0 / click</span>
+        </article>
+        <article class="stat-card panel">
+          <p class="stat-label">Season</p>
+          <strong id="stat-event">Spring Bloom</strong>
+          <span id="stat-event-timer">0s left</span>
+        </article>
+        <article class="stat-card panel">
+          <p class="stat-label">Score</p>
+          <strong id="stat-score">0</strong>
+          <span id="stat-mode">title</span>
+        </article>
       </section>
-      <section class="controls" aria-label="controls">
-        <button id="btn-start" type="button">Start (Enter)</button>
-        <button id="btn-click" type="button">Click (Space)</button>
-        <button id="btn-buy" type="button">Buy Auto (A)</button>
-        <button id="btn-pause" type="button">Pause (P)</button>
-        <button id="btn-reset" type="button">Reset (R)</button>
-      </section>
+
+      <div class="play-grid">
+        <section class="stage-panel panel">
+          <div class="stage-panel-head">
+            <div>
+              <p class="eyebrow">Current Stage</p>
+              <h2 id="stage-name">Counter Warmup</h2>
+            </div>
+            <div class="stage-chip" id="stage-next">Buttered Gloves at 12 cookies</div>
+          </div>
+
+          <div class="canvas-shell" data-mode="title">
+            <canvas id="game-canvas" width="800" height="600" aria-label="Cookie clicker board"></canvas>
+            <div class="overlay-card" id="start-card">
+              <p class="eyebrow">First 30 Seconds</p>
+              <h3>Open the bakery fast.</h3>
+              <ol class="quick-list">
+                <li>Bake with <strong>Space</strong> or by clicking the cookie.</li>
+                <li>Press <strong>A</strong> to buy the recommended upgrade.</li>
+                <li>Catch golden cookies for a surge boost.</li>
+              </ol>
+              <button id="btn-overlay-start" class="button button-primary" type="button">Start the Rush</button>
+            </div>
+            <div class="overlay-banner" id="complete-banner" hidden>
+              <p class="eyebrow">Festival Launch</p>
+              <h3>The bakery is headline-ready.</h3>
+              <p>Endless mode stays live. Keep scaling the seasonal pop-up.</p>
+            </div>
+            <div class="toast-pill" id="toast-pill" aria-live="polite"></div>
+          </div>
+
+          <div class="status-ribbon panel">
+            <div class="surge-block">
+              <div class="surge-row">
+                <span>Seasonal Surge</span>
+                <strong id="surge-copy">0 / 100</strong>
+              </div>
+              <div class="surge-track" aria-hidden="true">
+                <div class="surge-fill" id="surge-fill"></div>
+              </div>
+            </div>
+            <div class="status-block">
+              <p class="status-label">Status</p>
+              <strong id="status-message">Press Enter to open the bakery.</strong>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel quest-panel">
+            <div class="panel-head">
+              <p class="eyebrow">Active Quest</p>
+              <span id="quest-counter">1 / 5</span>
+            </div>
+            <h2 id="quest-title">Open the counter</h2>
+            <p id="quest-description">Earn 10 cookies to get the bakery moving.</p>
+            <div class="quest-reward" id="quest-reward">Reward: +10 cookies</div>
+            <div class="quest-progress" id="quest-progress"></div>
+          </section>
+
+          <section class="panel shop-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Shop</p>
+                <h2>Recommended Ladder</h2>
+              </div>
+              <div class="recommended-copy" id="recommended-copy">A buys the next best move.</div>
+            </div>
+            <div class="shop-list" id="shop-list"></div>
+          </section>
+
+          <section class="panel notes-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Run Notes</p>
+                <h2>Play the tempo</h2>
+              </div>
+            </div>
+            <p id="notes-event">Seasonal multipliers change the pace of every purchase window.</p>
+            <div class="legend-grid" aria-label="keyboard legend">
+              <span>Enter start</span>
+              <span>Space bake</span>
+              <span>A recommended</span>
+              <span>1-7 direct buy</span>
+              <span>P pause</span>
+              <span>R reset</span>
+              <span>F fullscreen</span>
+            </div>
+          </section>
+        </aside>
+      </div>
     </main>
     <script type="module" src="./src/main.js"></script>
   </body>

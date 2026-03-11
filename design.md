@@ -1,25 +1,28 @@
 # Design Notes
 
 ## Goal
-Create a deterministic Cookie Clicker MVP where seasonal event cycles materially change strategy while remaining easy to verify in unattended automation runs.
+Turn the original deterministic Cookie Clicker MVP into a session-driven bakery run that is understandable immediately, has meaningful progression, and stays fully verifiable in automation.
 
 ## Core Systems
 - Deterministic fixed-step simulation (`100ms` ticks).
-- Seasonal-event rotation with multiplier + duration table.
-- Main-cookie click loop + auto-clicker economy.
-- Golden-cookie collision bonus on canvas with deterministic spawn cadence.
+- Seasonal event rotation with multiplier + duration table.
+- Layered economy with click upgrades, producer tiers, quest rewards, and a non-stacking seasonal surge meter.
+- Deterministic golden-cookie spawn cadence with quest-linked surge rewards.
+- Recommended-purchase system that keeps keyboard-first play viable.
 
 ## Controls
-- `Enter`: start
-- `Space`: click cookie
-- `A`: buy auto-clicker
-- `P`: pause/resume
-- `R`: reset
-- `F`: fullscreen toggle
+- `Enter`: start or resume the run.
+- `Space`: bake cookies.
+- `A`: buy the recommended next purchase.
+- `1`-`7`: buy specific shop items.
+- `P`: pause or resume.
+- `R`: reset the run.
+- `F`: fullscreen toggle.
 
 ## Determinism
 - `window.advanceTime(ms)` steps the simulation in fixed increments.
-- `window.render_game_to_text()` emits a compact JSON state for verifiable automation.
+- `window.render_game_to_text()` emits the same progression data used by the DOM shell.
+- Playwright verification reaches progression milestones through real interaction rather than direct state mutation.
 
 ## Visual Direction
-Warm bakery palette, simple HUD cards, single-canvas playfield, high-contrast overlays for title and pause states.
+Cozy-luxe bakery editorial: warm cream surfaces, copper and cherry accents, serif display typography, layered translucent panels, restrained motion, and a canvas-first playfield wrapped by a guidance-heavy DOM shell.

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Clicker - Seasonal Events</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Cookie Clicker: Seasonal Events</h1>
+      <section class="stage-shell">
+        <canvas id="game-canvas" width="800" height="600" aria-label="Cookie clicker board"></canvas>
+      </section>
+      <section class="hud-grid" aria-label="scoreboard">
+        <div class="hud-card">Mode: <strong id="hud-mode"></strong></div>
+        <div class="hud-card">Cookies: <strong id="hud-cookies"></strong></div>
+        <div class="hud-card">Score: <strong id="hud-score"></strong></div>
+        <div class="hud-card">Auto Clickers: <strong id="hud-auto"></strong></div>
+        <div class="hud-card">Event: <strong id="hud-event"></strong></div>
+        <div class="hud-card">Status: <strong id="hud-status"></strong></div>
+      </section>
+      <section class="controls" aria-label="controls">
+        <button id="btn-start" type="button">Start (Enter)</button>
+        <button id="btn-click" type="button">Click (Space)</button>
+        <button id="btn-buy" type="button">Buy Auto (A)</button>
+        <button id="btn-pause" type="button">Pause (P)</button>
+        <button id="btn-reset" type="button">Reset (R)</button>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

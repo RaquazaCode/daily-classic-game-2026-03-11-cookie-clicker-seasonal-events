@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  --bg: #fff7ed;
+  --panel: #ffedd5;
+  --ink: #1f2937;
+  --accent: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Lucida Sans", sans-serif;
+  background: radial-gradient(circle at top, #ffedd5 0, #fff7ed 45%, #f8fafc 100%);
+  color: var(--ink);
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+.stage-shell {
+  background: var(--panel);
+  border: 2px solid #fed7aa;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 14px 34px rgba(146, 64, 14, 0.18);
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid #fdba74;
+  display: block;
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.hud-card {
+  background: #fffbeb;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid #b45309;
+  background: #f59e0b;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d97706;
+}
+
+@media (max-width: 720px) {
+  .hud-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
